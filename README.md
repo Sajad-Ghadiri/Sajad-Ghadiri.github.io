@@ -25,6 +25,7 @@ npm run preview    # serve dist/ to check the production build
 | A project                                 | `src/content/projects/<name>.md`                  |
 | A post / article                          | `src/content/posts/<name>.md` (`draft: false` to publish) |
 | Gallery photos & captions                 | drop the photo in `src/assets/gallery/`, add a line in `src/data/gallery.ts` |
+| iPhone photos (.HEIC)                     | drop them in any `src/assets/` folder, run `npm run heic` → converted to `.jpg`, original moved to `../originals/` |
 | Profile photo                             | replace `src/assets/profile/avatar.jpg` (square, ≥ 800 px) |
 | Colours / fonts / spacing                 | tokens at the top of `src/styles/global.css` (`--accent`) |
 | Hero step-response curve                  | `src/components/StepResponse.astro` (`zeta`, `wn`) |
