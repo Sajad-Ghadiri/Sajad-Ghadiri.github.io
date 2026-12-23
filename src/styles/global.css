@@ -141,9 +141,11 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
 .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; }
 .nav__brand { display: flex; align-items: center; gap: 0.6rem; color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
 .nav__logo {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
-  background: var(--ink); color: var(--bg); font-size: 0.78rem; font-weight: 700;
+  width: 36px; height: 36px; border-radius: 50%; object-fit: contain;
+  background: var(--bg-tint); padding: 2px; transition: transform 0.2s ease;
 }
+.nav__brand:hover .nav__logo { transform: rotate(-8deg) scale(1.06); }
+@media (prefers-reduced-motion: reduce) { .nav__brand:hover .nav__logo { transform: none; } }
 .nav__links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
 .nav__links a:not(.btn) {
   display: block; padding: 0.45rem 0.75rem; border-radius: 999px;

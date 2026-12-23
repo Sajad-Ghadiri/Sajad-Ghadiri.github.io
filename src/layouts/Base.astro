@@ -2,7 +2,9 @@
 import '@fontsource-variable/inter';
 import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import logo from '../assets/profile/logo.png';
 import { profile } from '../data/profile';
 import { url } from '../lib/format';
 
@@ -39,7 +41,9 @@ const nav = [
     <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="icon" type="image/png" sizes="64x64" href={url('/favicon.png')} />
+    <link rel="icon" type="image/png" sizes="192x192" href={url('/icon-192.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="sitemap" href={url('/sitemap-index.xml')} />
     <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
@@ -72,7 +76,7 @@ const nav = [
     <header class="nav" data-nav>
       <div class="container nav__inner">
         <a class="nav__brand" href={url('/')}>
-          <span class="nav__logo mono" aria-hidden="true">SG</span>
+          <Image class="nav__logo" src={logo} alt="" width={36} height={36} densities={[1, 2]} loading="eager" />
           <span>{profile.name}</span>
         </a>
         <nav aria-label="Main">
