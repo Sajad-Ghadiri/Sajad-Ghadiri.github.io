@@ -7,11 +7,14 @@ export interface GalleryItem {
   file: string; // file name in src/assets/gallery/
   caption: string;
   date?: string;
+  link?: { text: string; url: string }; // optional: turns `text` (must appear in caption) into a hyperlink
   group: 'Academic' | 'Adventures';
 }
 
 export const gallery: GalleryItem[] = [
-  { file: 'iit-dls-quadruped.jpg', caption: 'Quadruped robot at the Dynamic Legged Systems lab, IIT', date: 'Dec 2026', group: 'Academic' }, // exif 15 Dec 2026 — TODO: confirm caption
+  { file: 'iit-group-photo.jpg', caption: 'IIT visit with the Automation Engineering Association (AEA) of Politecnico di Milano', link: { text: 'Automation Engineering Association (AEA)', url: 'https://www.aeapolimi.it/' }, date: 'Dec 2026', group: 'Academic' }, // same visit; no exif (messenger copy)
+  { file: 'icub-robot-iit.jpg', caption: 'Meeting the iCub humanoid robot at IIT', date: 'Dec 2026', group: 'Academic' }, // exif 15 Dec 2026
+  { file: 'iit-dls-quadruped.jpg', caption: 'Lab visit: Dynamic Legged Systems lab, IIT', date: 'Dec 2026', group: 'Academic' }, // exif 15 Dec 2026
   { file: 'icrom-2023-professor.jpg', caption: 'At ICROM 2023', date: 'Dec 2023', group: 'Academic' }, // exif 21 Dec 2023
   { file: 'icrom-2023.jpg', caption: 'ICROM 2023 — closing ceremony', date: 'Dec 2023', group: 'Academic' }, // exif 17 Dec 2023
   { file: 'inrolab-llm-talk.jpg', caption: 'After my talk on LLM applications at InRoLab', date: 'Dec 2023', group: 'Academic' }, // slides dated 14 Dec 2023

@@ -24,7 +24,9 @@ const groups = ['Academic', 'Adventures'] as const;
             <li>
               <figure>
                 <Image src={byName(i.file)!} alt={i.caption} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" />
-                <figcaption>{i.caption}{i.date && <span class="muted mono"> · {i.date}</span>}</figcaption>
+                <figcaption>{i.link && i.caption.includes(i.link.text)
+                  ? <>{i.caption.split(i.link.text)[0]}<a href={i.link.url} target="_blank" rel="noopener">{i.link.text}</a>{i.caption.split(i.link.text)[1]}</>
+                  : i.caption}{i.date && <span class="muted mono"> · {i.date}</span>}</figcaption>
               </figure>
             </li>
           ))}
