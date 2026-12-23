@@ -5,3 +5,7 @@ dist/
 .env.*
 .DS_Store
 Thumbs.db
+
+# Local debugging screenshots (not part of the site)
+Bugs/
+bugs/

@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import StepResponse from '../components/StepResponse.astro';
@@ -11,6 +11,7 @@ import { profile } from '../data/profile';
 import { url } from '../lib/format';
 import avatar from '../assets/profile/avatar.jpg';
 
+const ogImage = (await getImage({ src: avatar, width: 1200, format: 'jpg' })).src;
 const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
 const featured = projects.filter((p) => p.data.featured).slice(0, 6);
 
@@ -29,7 +30,7 @@ const jsonLd = {
 };
 ---
 
-<Base jsonLd={jsonLd}>
+<Base jsonLd={jsonLd} image={ogImage}>
   <!-- ═══════════════ Hero ═══════════════ -->
   <section class="hero" id="about" aria-labelledby="hero-name">
     <StepResponse />

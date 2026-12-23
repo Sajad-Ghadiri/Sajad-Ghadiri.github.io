@@ -212,7 +212,7 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
 
 .avatar { margin: 0; position: relative; width: clamp(220px, 26vw, 320px); }
 .avatar img {
-  aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; width: 100%;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%;
   border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow-lg);
 }
 .avatar::before {
