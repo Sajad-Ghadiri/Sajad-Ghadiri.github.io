@@ -1,0 +1,171 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { profile } from '../data/profile';
+import { url } from '../lib/format';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Absolute or site-relative URL of the social-preview image. */
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description = profile.description, image, jsonLd } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site) : undefined;
+const path = Astro.url.pathname;
+
+const nav = [
+  { label: 'About', href: '/#about' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Posts', href: '/posts/' },
+  { label: 'Gallery', href: '/gallery/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <!-- Apply the saved theme before first paint (no flash). -->
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        d.classList.add('js');
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        d.dataset.theme = saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" data-nav>
+      <div class="container nav__inner">
+        <a class="nav__brand" href={url('/')}>
+          <span class="nav__logo mono" aria-hidden="true">SG</span>
+          <span>{profile.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="nav__links" data-menu>
+            {nav.map((item) => (
+              <li>
+                <a href={url(item.href)} aria-current={path.startsWith(item.href) && item.href !== '/' && !item.href.includes('#') ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a class="btn btn--sm btn--primary" href={url('/#contact')}>
+                <Icon name="mail" size={16} /> Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode">
+            <Icon name="moon" class="only-light" />
+            <Icon name="sun" class="only-dark" />
+          </button>
+          <button class="icon-btn nav__menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu">
+            <Icon name="menu" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <p class="footer__name">{profile.name}</p>
+          <p class="muted">{profile.role} · {profile.location}</p>
+        </div>
+        <ul class="social">
+          {profile.links.map((l) => (
+            <li>
+              <a href={l.url} aria-label={l.label} title={l.label} {...(l.url.startsWith('http') ? { target: '_blank', rel: 'noopener me' } : {})}>
+                <Icon name={l.icon} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="container footer__legal muted">
+        © {new Date().getFullYear()} {profile.name}. Content licensed
+        <a href={profile.license.url} target="_blank" rel="noopener">{profile.license.name}</a>. Built with Astro.
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+
+      // Theme toggle (remembers the choice; otherwise follows the OS).
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+
+      // Mobile menu.
+      const menu = document.querySelector<HTMLElement>('[data-menu]');
+      const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+      const setMenu = (open: boolean) => {
+        menu?.toggleAttribute('data-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+      };
+      menuBtn?.addEventListener('click', () => setMenu(!menu?.hasAttribute('data-open')));
+      menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+      // Hairline under the nav once the page scrolls.
+      const navEl = document.querySelector('[data-nav]');
+      const onScroll = () => navEl?.toggleAttribute('data-scrolled', scrollY > 4);
+      onScroll();
+      addEventListener('scroll', onScroll, { passive: true });
+
+      // Reveal-on-scroll (content stays visible without JS or with reduced motion).
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -6% 0px' });
+        targets.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

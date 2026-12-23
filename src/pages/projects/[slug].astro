@@ -1,0 +1,77 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { isExternal, url } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src : undefined;
+const related = (await getCollection('projects', (p) => !p.data.draft && p.id !== project.id && p.data.category === d.category))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+---
+<Base title={d.title} description={d.summary} image={og}>
+  <section class="page-head">
+    <div class="container">
+      <a class="text-link back" href={url('/projects/')}><Icon name="arrow-left" size={16} /> All projects</a>
+      <p class="eyebrow">{d.category}{d.period && ` · ${d.period}`}</p>
+      <h1 class="h1">{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </div>
+  </section>
+
+  <div class="container detail">
+    <article>
+      {d.cover && (
+        <figure class="detail__media">
+          <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1200]} sizes="(max-width: 960px) 100vw, 760px" loading="eager" />
+        </figure>
+      )}
+      <div class="prose"><Content /></div>
+      {d.gallery.length > 0 && (
+        <div class="detail__gallery">
+          {d.gallery.map((g) => (
+            <figure><Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" /><figcaption class="muted">{g.alt}</figcaption></figure>
+          ))}
+        </div>
+      )}
+    </article>
+
+    <aside class="card aside" aria-label="Project details">
+      <dl>
+        {d.context && <div><dt>Context</dt><dd>{d.context}</dd></div>}
+        {d.period && <div><dt>Period</dt><dd>{d.period}</dd></div>}
+        <div><dt>Category</dt><dd>{d.category}</dd></div>
+        {d.tags.length > 0 && <div><dt>Tools & topics</dt><dd><ul class="chips chips--sm">{d.tags.map((t) => <li class="chip">{t}</li>)}</ul></dd></div>}
+        {d.links.length > 0 && (
+          <div><dt>Links</dt><dd><ul class="link-list">
+            {d.links.map((l) => (
+              <li><a class="btn btn--ghost btn--sm" href={url(l.url)} {...(isExternal(l.url) ? { target: '_blank', rel: 'noopener' } : {})}>
+                {l.label.includes('GitHub') || l.url.includes('github.com') ? <Icon name="github" size={16} /> : null}{l.label}{isExternal(l.url) && <Icon name="external" size={14} />}
+              </a></li>
+            ))}
+          </ul></dd></div>
+        )}
+      </dl>
+    </aside>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section section--tint">
+      <div class="container">
+        <h2 class="h3 subhead">More {d.category.toLowerCase()} projects</h2>
+        <ul class="grid grid--3">{related.map((p) => <li><ProjectCard project={p} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+</Base>

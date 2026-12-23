@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, url } from '../../lib/format';
+const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Posts" description="Notes on robotics, control and engineering life by Sajad Ghadiri.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Posts</p>
+      <h1 class="display display--sm">Notes & write-ups</h1>
+      <p class="lead">Longer versions of what I share on LinkedIn: lessons from projects, courses and the lab.</p>
+    </div>
+  </section>
+  <section class="section section--flush">
+    <div class="container narrow">
+      {posts.length === 0 ? (
+        <p class="card empty muted">First post coming soon.</p>
+      ) : (
+        <ul class="post-list">
+          {posts.map((p) => (
+            <li><a class="card card--link post-item" href={url(`/posts/${p.id}/`)}>
+              <span class="mono muted">{formatDate(p.data.date)}</span>
+              <h2 class="h3">{p.data.title}</h2>
+              <p class="muted">{p.data.summary}</p>
+            </a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

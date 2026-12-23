@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { PROJECT_CATEGORIES } from '../../content.config';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const used = new Set(projects.map((p) => p.data.category));
+const categories = ['All', ...PROJECT_CATEGORIES.filter((c) => used.has(c))];
+---
+<Base title="Projects" description="Robotics, control, machine-learning and automation projects by Sajad Ghadiri.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Projects</p>
+      <h1 class="display display--sm">Things I've built & analysed</h1>
+      <p class="lead">From a 3D-printed quadruped to PLC-controlled processes. Each page explains the problem, what I did and what I learned.</p>
+    </div>
+  </section>
+  <section class="section section--flush">
+    <div class="container">
+      <div class="filters" role="group" aria-label="Filter by category">
+        {categories.map((c, i) => <button type="button" data-filter={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+      </div>
+      <ul class="grid grid--3" data-grid>
+        {projects.map((p, i) => <li data-category={p.data.category}><ProjectCard project={p} eager={i < 3} /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-grid] > li');
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    items.forEach((li) => (li.hidden = btn.dataset.filter !== 'All' && li.dataset.category !== btn.dataset.filter));
+  }));
+</script>

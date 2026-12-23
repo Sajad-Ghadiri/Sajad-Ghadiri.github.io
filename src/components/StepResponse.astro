@@ -1,0 +1,44 @@
+---
+/**
+ * Hero backdrop: the unit-step response of an underdamped 2nd-order system
+ *   y(t) = 1 − e^(−ζωₙt) / √(1−ζ²) · sin(ωd·t + φ),  ωd = ωₙ√(1−ζ²),  φ = acos ζ
+ * computed at build time and drawn as SVG. Tweak zeta / wn to change the shape.
+ */
+interface Props { zeta?: number; wn?: number }
+const { zeta = 0.28, wn = 1 } = Astro.props;
+
+const W = 1200, H = 420, T = 22, PAD_X = 40, PAD_Y = 60;
+const wd = wn * Math.sqrt(1 - zeta * zeta);
+const phi = Math.acos(zeta);
+const y = (t: number) => 1 - (Math.exp(-zeta * wn * t) / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * t + phi);
+
+const yMax = 1 + Math.exp((-zeta * Math.PI) / Math.sqrt(1 - zeta * zeta)); // peak (overshoot)
+const sx = (t: number) => PAD_X + (t / T) * (W - 2 * PAD_X);
+const sy = (v: number) => H - PAD_Y - (v / (yMax * 1.08)) * (H - 2 * PAD_Y);
+
+const N = 400;
+const pts = Array.from({ length: N + 1 }, (_, i) => {
+  const t = (i / N) * T;
+  return `${sx(t).toFixed(1)},${sy(y(t)).toFixed(1)}`;
+});
+const d = `M${pts.join(' L')}`;
+const tPeak = Math.PI / wd;
+const overshoot = ((yMax - 1) * 100).toFixed(0);
+const ts = 4 / (zeta * wn); // 2% settling time
+const gridX = Array.from({ length: 12 }, (_, i) => PAD_X + (i * (W - 2 * PAD_X)) / 11);
+const gridY = [0, 0.25, 0.5, 0.75, 1, 1.25].map(sy);
+---
+<div class="step" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+    <g class="step__grid">
+      {gridX.map((x) => <line x1={x} y1={PAD_Y / 2} x2={x} y2={H - PAD_Y / 2} vector-effect="non-scaling-stroke" />)}
+      {gridY.map((v) => <line x1={PAD_X} y1={v} x2={W - PAD_X} y2={v} vector-effect="non-scaling-stroke" />)}
+    </g>
+    <line class="step__ref" x1={PAD_X} y1={sy(1)} x2={W - PAD_X} y2={sy(1)} vector-effect="non-scaling-stroke" />
+    <path class="step__band" d={`M${sx(ts)},${sy(1.02)} H${W - PAD_X} V${sy(0.98)} H${sx(ts)} Z`} />
+    <path class="step__curve" d={d} pathLength="1" vector-effect="non-scaling-stroke" />
+  </svg>
+  <!-- Labels live in HTML so they never stretch with the plot. -->
+  <span class="step__label" style={`left:${(sx(tPeak) / W) * 100}%;top:${(sy(yMax) / H) * 100}%`}>Mp ≈ {overshoot}%</span>
+  <span class="step__label step__label--corner">ζ = {zeta} · ωₙ = {wn} rad/s · ts ≈ {ts.toFixed(1)} s</span>
+</div>

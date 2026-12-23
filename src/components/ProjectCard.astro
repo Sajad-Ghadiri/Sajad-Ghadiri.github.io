@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { url } from '../lib/format';
+interface Props { project: CollectionEntry<'projects'>; eager?: boolean }
+const { project, eager = false } = Astro.props;
+const { title, summary, cover, coverAlt, category, period, tags } = project.data;
+// Projects without a cover get a generated "plot" tile so the grid stays even.
+const seed = [...project.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+---
+<a class="card card--link project-card" href={url(`/projects/${project.id}/`)} data-category={category}>
+  <div class="project-card__media">
+    {cover ? (
+      <Image src={cover} alt={coverAlt ?? ''} widths={[400, 720]} sizes="(max-width: 720px) 100vw, 360px" loading={eager ? 'eager' : 'lazy'} />
+    ) : (
+      <div class="placeholder" style={`--h:${seed % 360}`} aria-hidden="true">
+        <span class="mono">{category}</span>
+      </div>
+    )}
+  </div>
+  <div class="project-card__body">
+    <p class="eyebrow">{category}{period && <span class="muted"> · {period}</span>}</p>
+    <h3 class="project-card__title">{title}</h3>
+    <p class="project-card__summary">{summary}</p>
+    <ul class="chips chips--sm">{tags.slice(0, 3).map((t) => <li class="chip">{t}</li>)}</ul>
+    <span class="project-card__more">Read more <Icon name="arrow" size={16} /></span>
+  </div>
+</a>

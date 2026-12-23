@@ -1,0 +1,26 @@
+---
+import type { TimelineItem } from '../data/profile';
+import { formatRange } from '../lib/format';
+interface Props { items: TimelineItem[] }
+const { items } = Astro.props;
+---
+<ol class="timeline">
+  {items.map((item) => (
+    <li class="timeline__item" data-reveal>
+      <div class="timeline__date mono">
+        {formatRange(item.start, item.end)}
+        {!item.end && <span class="pill pill--accent">Now</span>}
+      </div>
+      <div class="timeline__body">
+        <h3 class="timeline__title">{item.title}</h3>
+        <p class="timeline__org">
+          {item.orgUrl ? <a href={item.orgUrl} target="_blank" rel="noopener">{item.org}</a> : item.org}
+          {item.location && <span class="muted"> · {item.location}</span>}
+        </p>
+        {item.summary && <p set:html={item.summary} />}
+        {item.bullets && <ul>{item.bullets.map((b) => <li set:html={b} />)}</ul>}
+        {item.tags && <ul class="chips chips--sm">{item.tags.map((t) => <li class="chip">{t}</li>)}</ul>}
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/format';
+import memoji from '../assets/profile/memoji.jpg';
+---
+<Base title="Page not found">
+  <section class="page-head center">
+    <div class="container narrow">
+      <Image src={memoji} alt="" width={160} class="notfound__img" />
+      <p class="eyebrow mono">Error 404 · steady-state error ≠ 0</p>
+      <h1 class="display display--sm">This page drifted off the reference.</h1>
+      <p class="lead">The link may be old or mistyped.</p>
+      <p><a class="btn btn--primary" href={url('/')}>Back to home</a></p>
+    </div>
+  </section>
+</Base>

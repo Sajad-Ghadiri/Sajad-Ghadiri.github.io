@@ -1,0 +1,28 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { formatDate, url } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src : undefined;
+---
+<Base title={d.title} description={d.summary} image={og}>
+  <article class="container narrow post">
+    <a class="text-link back" href={url('/posts/')}><Icon name="arrow-left" size={16} /> All posts</a>
+    <p class="mono muted">{formatDate(d.date)}</p>
+    <h1 class="h1">{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    {d.cover && <figure class="detail__media"><Image src={d.cover} alt={d.coverAlt ?? ''} widths={[720, 1200]} sizes="(max-width: 760px) 100vw, 720px" /></figure>}
+    <div class="prose"><Content /></div>
+    {d.linkedin && <p><a class="btn btn--ghost" href={d.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" /> Discuss on LinkedIn</a></p>}
+  </article>
+</Base>
