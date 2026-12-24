@@ -31,6 +31,7 @@ export const gallery: GalleryItem[] = [
   { file: 'yalda-night-2025.jpg', caption: 'Yalda Night', date: 'Dec 2025', group: 'Life' }, // exif 21 Dec 2025
   { file: 'padova-christmas-market.jpg', caption: 'Christmas market in Padova', date: 'Nov 2026', group: 'Life' }, // exif 21 Nov 2026
   { file: 'milano-castello-friends.jpg', caption: 'With friends by the Castello Sforzesco, Milan', date: 'Nov 2026', group: 'Life' }, // exif 17 Nov 2026
+  { file: 'iranian-tea-evening-friends.jpg', caption: 'Persian tea evening with friends: tea, dates and sweets', date: 'Nov 2026', group: 'Life' }, // exif 14 Nov 2026
   { file: 'mercedes-benz-museum-stuttgart.jpg', caption: 'Mercedes-Benz Museum, Stuttgart', date: 'Dec 2025', group: 'Life' }, // exif 23 Dec 2025
   { file: 'darband.jpg', caption: 'Darband trip', date: 'May 2023', group: 'Adventures' }, // exif 16 May 2023
   { file: 'sunset-rocks.jpg', caption: 'Camping on Hormoz Island', date: 'Mar 2023', group: 'Adventures' }, // exif 15 Mar 2023
