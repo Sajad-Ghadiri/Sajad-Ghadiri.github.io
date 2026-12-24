@@ -103,7 +103,6 @@ export const profile = {
       start: '2025-09',
       // summary: 'Track: …', // TODO: add your study track/orientation if it helps your positioning
       bullets: [
-        'Robotics Academy: course on autonomous mobile robots (Prof. Lorenzo Fagiano), Mar–Apr 2026',
         'Internet of Things course: power-consumption optimisation (Wokwi) and packet-sniffing challenges',
         // TODO: GPA so far, relevant courses, scholarship (e.g. DSU / Polimi merit), thesis topic & supervisor
       ],

@@ -26,7 +26,6 @@ These are the **manual settings** still open, in priority order. Recruiters judg
 
 ## C. Projects (in `src/content/projects/`)
 
-- [ ] **Robotics Academy (Polimi, 2026)**: your most recent and most relevant work, so we need full details plus a photo or video
 - [ ] **IoT challenges**: the % energy saved and the protocols used
 - [ ] **Quadruped**: 1–2 numbers (speed, detection accuracy, cost) and a short "what I learned"
 - [ ] **Robot arm**: are the 6-DoF Stäubli analysis and the 3-DoF physical arm the same project?

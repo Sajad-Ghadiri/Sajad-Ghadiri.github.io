@@ -12,6 +12,9 @@ cover: "../../assets/projects/robot-arm.jpg"
 coverAlt: "White 3D-printed robot arm on a rotating base"
 gallery:
   - { src: "../../assets/projects/robot-arm-2.jpg", alt: "Robot arm on a lab desk" }
+  - { src: "../../assets/projects/robot-arm-cad.png", alt: "SolidWorks model of the 6-DoF arm used for simulation" }
+  - { src: "../../assets/projects/robot-arm-dh.png", alt: "Denavit–Hartenberg parameter table of the 6-DoF arm" }
+  - { src: "../../assets/projects/robot-arm-ik.png", alt: "Hand derivation of the inverse kinematics with the frame assignment" }
 links:
   - { label: "GitHub", url: "https://github.com/Sajad-Ghadiri/Analysis-simulation-and-control-of-a-6-DOF-robot" }
 ---
@@ -23,6 +26,7 @@ links:
 - Modelled the **Stäubli TX2-40** in **SolidWorks** and extracted the inertia of each link.
 - Drew the kinematic diagram, built the **Denavit–Hartenberg** table and the transformation matrices.
 - Solved **inverse kinematics** analytically and geometrically, derived the **Jacobian** and analysed **singularities**.
+- Derived the **dynamic model** (inertia matrix D(q), Coriolis terms from Christoffel symbols, gravity vector G(q)) and implemented it in MATLAB, together with Euler-angle and **quaternion** orientation conversions.
 
 ## 3-DoF pick-and-place arm
 

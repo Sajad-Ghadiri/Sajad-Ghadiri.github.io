@@ -5,7 +5,7 @@ date: "2023-05-01"
 period: "2023"
 context: "Personal project · paper re-implementation"
 category: "Machine Learning"
-order: 9
+order: 11
 tags: ["CNN", "Batch normalisation", "MNIST", "CIFAR-10", "TensorFlow"]
 links:
   - { label: "GitHub", url: "https://github.com/Sajad-Ghadiri/Shallow-CNN-Image-Classification" }

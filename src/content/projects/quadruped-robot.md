@@ -7,7 +7,7 @@ context: "B.Sc. thesis · Advisor: Dr. M. A. Khosravi"
 category: "Robotics"
 order: 1
 featured: true
-tags: ["Legged robots", "SolidWorks", "3D printing", "STM32", "ESP32-CAM", "OpenCV", "Path planning"]
+tags: ["Legged robots", "SolidWorks", "3D printing", "STM32", "ESP32-CAM", "OpenCV", "RRT", "ArUco"]
 cover: "../../assets/projects/quadruped.jpg"
 coverAlt: "Twelve-servo quadruped robot with an ESP32-CAM board on its chassis"
 gallery:
@@ -15,6 +15,10 @@ gallery:
   - { src: "../../assets/projects/quadruped-2875.jpg", alt: "Quadruped robot in front of plants, side view" }
   - { src: "../../assets/projects/quadruped-2868.jpg", alt: "Quadruped robot on a lab desk" }
   - { src: "../../assets/projects/quadruped-2876.jpg", alt: "Quadruped robot, front view among plants" }
+  - { src: "../../assets/projects/quadruped-vision.png", alt: "Camera view: a pink target detected and boxed by the OpenCV pipeline" }
+  - { src: "../../assets/projects/quadruped-rrt.png", alt: "RRT path planning around obstacles to a goal point" }
+  - { src: "../../assets/projects/quadruped-obstacle.jpg", alt: "The robot walking past a blue obstacle during testing" }
+  - { src: "../../assets/projects/quadruped-wiring.png", alt: "Wiring between the STM32 board and the ESP32-CAM" }
 links:
   - { label: "GitHub", url: "https://github.com/Sajad-Ghadiri/Quadruped-Spider-Robots" }
 ---
@@ -27,7 +31,7 @@ Wheeled robots stop at the first step or pile of debris. Legged robots can cross
 
 - **Mechanics:** four legs with **3 degrees of freedom** each (12 servos), designed in **SolidWorks** and **3D-printed** in our lab.
 - **Electronics:** an **STM32F** microcontroller drives the servos and gait; an **ESP32-CAM** streams images.
-- **Software:** **Python + OpenCV** for colour detection, edge detection and obstacle detection, feeding a path-planning algorithm that steers the robot around obstacles.
+- **Software:** the ESP32-CAM streams video over Wi-Fi to a PC, where **Python + OpenCV** handle colour calibration and detection, edge detection and **obstacle distance estimation**. **ArUco markers** give the robot's position and orientation, and an **RRT** path planner finds a collision-free route; commands go back to the STM32 as HTTP query strings.
 
 ## Results
 

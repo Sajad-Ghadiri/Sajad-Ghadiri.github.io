@@ -5,7 +5,7 @@ date: "2023-04-01"
 period: "2023"
 context: "Structural dynamics project"
 category: "Other"
-order: 11
+order: 13
 tags: ["FEM", "Modal analysis", "Seismic response", "Moving load", "MATLAB"]
 cover: "../../assets/projects/truss-bridge.png"
 coverAlt: "Diagram of a single-span truss bridge next to a photo of a steel truss bridge"

@@ -15,6 +15,8 @@ interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+// Full-size versions so a click on a gallery thumbnail opens the whole figure.
+const galleryFull = await Promise.all(d.gallery.map((g) => getImage({ src: g.src, width: Math.min(g.src.width, 1600) })));
 const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg' })).src : undefined;
 const related = (await getCollection('projects', (p) => !p.data.draft && p.id !== project.id && p.data.category === d.category))
   .sort((a, b) => a.data.order - b.data.order)
@@ -40,8 +42,13 @@ const related = (await getCollection('projects', (p) => !p.data.draft && p.id !=
       <div class="prose"><Content /></div>
       {d.gallery.length > 0 && (
         <div class="detail__gallery">
-          {d.gallery.map((g) => (
-            <figure><Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" /><figcaption class="muted">{g.alt}</figcaption></figure>
+          {d.gallery.map((g, i) => (
+            <figure>
+              <a href={galleryFull[i].src} target="_blank" rel="noopener" title="Open full size">
+                <Image src={g.src} alt={g.alt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 380px" />
+              </a>
+              <figcaption class="muted">{g.alt}</figcaption>
+            </figure>
           ))}
         </div>
       )}

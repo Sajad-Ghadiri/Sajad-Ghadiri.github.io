@@ -330,7 +330,12 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
 .detail__media img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
 .detail__gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
 .detail__gallery figure { margin: 0; }
-.detail__gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.detail__gallery a { display: block; border-radius: var(--radius-sm); }
+.detail__gallery img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff;
+  border-radius: var(--radius-sm); border: 1px solid var(--line); cursor: zoom-in; transition: box-shadow 0.2s ease;
+}
+.detail__gallery a:hover img { box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); }
 .detail__gallery figcaption { font-size: 0.82rem; margin-top: 0.4rem; }
 .aside { position: sticky; top: calc(var(--nav-h) + 1.5rem); padding: 1.25rem 1.35rem; }
 .aside dl { margin: 0; display: grid; gap: 1.1rem; }
@@ -384,3 +389,9 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
   .nav, .footer, .step, .hero__actions, .filters { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* Tables inside project/post text (e.g. results comparisons) */
+.prose table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; font-size: 0.93rem; display: block; overflow-x: auto; }
+.prose th, .prose td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.prose thead th { font-weight: 650; color: var(--ink); background: var(--bg-tint); border-bottom: 2px solid var(--line); }
+.prose tbody tr:hover { background: var(--bg-tint); }

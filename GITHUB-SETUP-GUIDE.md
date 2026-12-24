@@ -176,7 +176,7 @@ Run these in a terminal **inside the website folder**:
   - **Topics:** `astro`, `personal-website`, `portfolio`, `github-pages`, `robotics`, `control-systems`
   - Untick **Releases** and **Packages** (not used)
 - [ ] **7.2 Settings → General → Features:** untick **Wikis** and **Projects**, which you won't use. Keep **Issues** on.
-- [ ] **7.3 Pin the repo on your profile:** go to github.com/Sajad-Ghadiri → **Customize your pins** → select this repo and your 4–5 best projects (Quadruped, 4-wheeled robot, 6-DoF robot, COVID-19 diagnosis, Robotics Academy).
+- [ ] **7.3 Pin the repo on your profile:** go to github.com/Sajad-Ghadiri → **Customize your pins** → select this repo and your 4–5 best projects (Quadruped, 4-wheeled robot, 6-DoF robot, COVID-19 diagnosis).
 - [ ] **7.4 Profile website field:** github.com → **Settings → Public profile → URL**: `https://sajad-ghadiri.github.io`.
 
 ---
@@ -193,7 +193,7 @@ Run these in a terminal **inside the website folder**:
    ```bash
    git status                     # what changed?
    git add .
-   git commit -m "Add Robotics Academy details"   # describe the change
+   git commit -m "Add project details"   # describe the change
    git push
    ```
 4. About a minute later the live site is updated. Check the **Actions** tab if not.
