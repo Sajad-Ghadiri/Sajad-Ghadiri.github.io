@@ -8,7 +8,7 @@ export interface GalleryItem {
   caption: string;
   date?: string;
   link?: { text: string; url: string }; // optional: turns `text` (must appear in caption) into a hyperlink
-  group: 'Academic' | 'Adventures';
+  group: 'Academic' | 'Life' | 'Adventures';
 }
 
 export const gallery: GalleryItem[] = [
@@ -23,6 +23,15 @@ export const gallery: GalleryItem[] = [
   { file: 'icrom-2023.jpg', caption: 'ICROM 2023 — closing ceremony', date: 'Dec 2023', group: 'Academic' }, // exif 17 Dec 2023
   { file: 'inrolab-llm-talk.jpg', caption: 'After my talk on LLM applications at InRoLab', date: 'Dec 2023', group: 'Academic' }, // slides dated 14 Dec 2023
   { file: 'inrolab-yalda.jpg', caption: 'Winter birthdays & Yalda night at InRoLab', group: 'Academic' }, // TODO: year?
+  // Out of the lab — pinned first (Sajad's choice): Kalhor, Nuremberg, Venice, Yalda nights
+  { file: 'kayhan-kalhor-concert.jpg', caption: 'Meeting master kamancheh player Kayhan Kalhor after his concert', date: 'Dec 2026', group: 'Life' }, // exif 10 Dec 2026
+  { file: 'nuremberg-christmas-market-friends.jpg', caption: 'Nuremberg Christmas market with friends', date: 'Dec 2025', group: 'Life' }, // exif 20 Dec 2025 (file name said 2026)
+  { file: 'rainy-venice-friends.jpg', caption: 'A rainy day in Venice with friends', date: 'Nov 2026', group: 'Life' }, // exif 22 Nov 2026
+  { file: 'yalda-night-2026.jpg', caption: 'Yalda Night, the Persian winter-solstice celebration', date: 'Dec 2026', group: 'Life' }, // exif 19 Dec 2026
+  { file: 'yalda-night-2025.jpg', caption: 'Yalda Night', date: 'Dec 2025', group: 'Life' }, // exif 21 Dec 2025
+  { file: 'padova-christmas-market.jpg', caption: 'Christmas market in Padova', date: 'Nov 2026', group: 'Life' }, // exif 21 Nov 2026
+  { file: 'milano-castello-friends.jpg', caption: 'With friends by the Castello Sforzesco, Milan', date: 'Nov 2026', group: 'Life' }, // exif 17 Nov 2026
+  { file: 'mercedes-benz-museum-stuttgart.jpg', caption: 'Mercedes-Benz Museum, Stuttgart', date: 'Dec 2025', group: 'Life' }, // exif 23 Dec 2025
   { file: 'darband.jpg', caption: 'Darband trip', date: 'May 2023', group: 'Adventures' }, // exif 16 May 2023
   { file: 'sunset-rocks.jpg', caption: 'Camping on Hormoz Island', date: 'Mar 2023', group: 'Adventures' }, // exif 15 Mar 2023
   { file: 'sea-sunset.jpg', caption: 'Sunset on Hormoz', group: 'Adventures' }, // TODO: same Mar 2023 trip?

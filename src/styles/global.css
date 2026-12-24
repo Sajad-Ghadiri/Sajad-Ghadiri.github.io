@@ -367,6 +367,11 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
 .masonry li { break-inside: avoid; margin-bottom: 1rem; }
 .masonry figure { margin: 0; }
 .masonry img { width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; list-style: none; margin-bottom: 2.5rem; }
+/* row-first order, so the first photos in gallery.ts sit in the top row ("pinned") */
+.photo-grid figure { margin: 0; }
+.photo-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.photo-grid figcaption { font-size: 0.88rem; margin-top: 0.45rem; color: var(--ink-2); }
 .masonry figcaption { font-size: 0.88rem; margin-top: 0.45rem; color: var(--ink-2); }
 
 .notfound__img { margin: 0 auto 1.5rem; border-radius: 50%; }

@@ -6,7 +6,8 @@ import { gallery } from '../data/gallery';
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp}', { eager: true });
 const byName = (f: string) => files[`../assets/gallery/${f}`]?.default;
-const groups = ['Academic', 'Adventures'] as const;
+const groups = ['Academic', 'Life', 'Adventures'] as const;
+const headings = { Academic: 'Academic experiences', Life: 'Out of the lab', Adventures: 'Adventures in nature' };
 ---
 <Base title="Gallery" description="Lab life, conferences and adventures — Sajad Ghadiri.">
   <section class="page-head">
@@ -18,8 +19,8 @@ const groups = ['Academic', 'Adventures'] as const;
   {groups.map((g) => (
     <section class="section section--flush">
       <div class="container">
-        <h2 class="h3 subhead">{g === 'Academic' ? 'Academic experiences' : 'Adventures in nature'}</h2>
-        <ul class="masonry">
+        <h2 class="h3 subhead">{headings[g]}</h2>
+        <ul class={g === 'Life' ? 'photo-grid' : 'masonry'}>
           {gallery.filter((i) => i.group === g && byName(i.file)).map((i) => (
             <li>
               <figure>
