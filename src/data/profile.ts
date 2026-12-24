@@ -50,7 +50,7 @@ export const profile = {
   availability: {
     enabled: true,
     text: 'Open to internships in robotics, control systems and machine learning',
-    detail: 'March – July 2027 · Milan / anywhere in Italy',
+    detail: 'March – July 2027 · Milan, Italy',
   },
 
   organizations: [
@@ -146,6 +146,7 @@ export const profile = {
     {
       title: 'Student Committee Member · Session Chair · Reviewer',
       org: 'ICROM — International Conference on Robotics and Mechatronics',
+      orgUrl: 'http://www.icrom.ir',
       location: 'Tehran, Iran',
       start: '2020',
       end: '2023',
@@ -177,14 +178,14 @@ export const profile = {
       org: 'EE Department, Amirkabir University of Technology',
       start: '2022-01',
       end: '2022-06',
-      summary: 'Instructor: Dr. H. Atrianfar. Wrote and graded homework, built MATLAB & Python exercises, ran student support.',
+      summary: 'Instructor: <a class="quiet-link" href="https://scholar.google.com/citations?user=jPxFy5MAAAAJ&hl=en" target="_blank" rel="noopener">Dr. H. Atrianfar</a>. Wrote and graded homework, built MATLAB & Python exercises, ran student support.',
     },
     {
       title: 'Teaching Assistant — Linear Control Systems',
       org: 'EE Department, Amirkabir University of Technology',
       start: '2021-09',
       end: '2022-01',
-      summary: 'Instructor: Dr. I. Sharifi. MATLAB educator; created and managed homework.',
+      summary: 'Instructor: <a class="quiet-link" href="https://scholar.google.com/citations?user=gJSDVtwAAAAJ&hl=en" target="_blank" rel="noopener">Dr. I. Sharifi</a>. MATLAB educator; created and managed homework.',
     },
   ] satisfies TimelineItem[],
 

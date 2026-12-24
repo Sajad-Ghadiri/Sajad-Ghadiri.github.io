@@ -267,7 +267,7 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
 .timeline__date { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); margin-bottom: 0.25rem; }
 .timeline__title { font-size: 1.05rem; font-weight: 650; }
 .timeline__org { margin: 0.15rem 0 0.5rem; font-weight: 500; color: var(--ink-2); }
-.timeline__org a { color: inherit; }
+.timeline__org a, .quiet-link { color: inherit; }
 .timeline__body > p:not(.timeline__org) { font-size: 0.96rem; }
 .timeline__body ul:not(.chips) { padding-left: 1.1rem; font-size: 0.96rem; }
 .timeline__body li { margin-bottom: 0.3rem; }

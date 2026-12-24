@@ -12,6 +12,10 @@ export interface GalleryItem {
 }
 
 export const gallery: GalleryItem[] = [
+  { file: 'mako-1.jpg', caption: 'Medical robotics visit at ab medica: live demo of the Stryker Mako robotic arm for knee replacement', date: 'Dec 2026', group: 'Academic' }, // exif 16 Dec 2026
+  { file: 'mako-2.jpg', caption: 'Mako’s optical tracking camera and surgical planning screen', date: 'Dec 2026', group: 'Academic' }, // exif 16 Dec 2026
+  { file: 'symani-da-vinci-robotic-surgery-arm.jpg', caption: 'Robotic surgery arms (Symani, da Vinci) on a training model', date: 'Dec 2026', group: 'Academic' }, // exif 16 Dec 2026
+  { file: 'ab-medica-helmets.jpg', caption: 'ab medica’s Helmate wearable EEG headsets', date: 'Dec 2026', group: 'Academic' }, // exif 16 Dec 2026
   { file: 'iit-group-photo.jpg', caption: 'IIT visit with the Automation Engineering Association (AEA) of Politecnico di Milano', link: { text: 'Automation Engineering Association (AEA)', url: 'https://www.aeapolimi.it/' }, date: 'Dec 2026', group: 'Academic' }, // same visit; no exif (messenger copy)
   { file: 'icub-robot-iit.jpg', caption: 'Meeting the iCub humanoid robot at IIT', date: 'Dec 2026', group: 'Academic' }, // exif 15 Dec 2026
   { file: 'iit-dls-quadruped.jpg', caption: 'Lab visit: Dynamic Legged Systems lab, IIT', date: 'Dec 2026', group: 'Academic' }, // exif 15 Dec 2026
