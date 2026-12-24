@@ -5,7 +5,7 @@ date: "2022-05-01"
 period: "Spring 2022"
 context: "Course: Industrial Control · team project"
 category: "Industrial Automation"
-order: 8
+order: 7
 tags: ["PLC", "Discrete-event control", "Ladder logic", "Kinco Builder", "Sensors"]
 cover: "../../assets/projects/vending-machine.png"
 coverAlt: "Ladder-logic networks of the vending-machine PLC program"

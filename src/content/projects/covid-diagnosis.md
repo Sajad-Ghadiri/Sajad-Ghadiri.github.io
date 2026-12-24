@@ -5,7 +5,7 @@ date: "2023-03-01"
 period: "2023"
 context: "Personal project · paper re-implementation"
 category: "Machine Learning"
-order: 6
+order: 5
 featured: true
 tags: ["CNN", "TensorFlow", "SVM", "AdaBoost", "Random Forest", "Ensemble learning", "GUI"]
 cover: "../../assets/projects/covid.png"

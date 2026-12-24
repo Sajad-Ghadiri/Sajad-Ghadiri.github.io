@@ -5,7 +5,7 @@ date: "2022-06-01"
 period: "Spring 2022"
 context: "Course: Industrial Control · team project"
 category: "Industrial Automation"
-order: 7
+order: 6
 tags: ["PLC", "Kinco K209EA", "MIMO", "Decoupling", "Feed-forward", "Simulink", "Ladder logic"]
 cover: "../../assets/projects/cold-storage.png"
 coverAlt: "Simulink MIMO model: compressor frequency and heat load driving evaporator temperature, condenser temperature and power"

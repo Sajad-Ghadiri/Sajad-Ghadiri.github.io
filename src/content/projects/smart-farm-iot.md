@@ -5,7 +5,7 @@ date: "2021-07-15"
 period: "Spring 2021"
 context: "Course: Instrumentation · team project"
 category: "Embedded & IoT"
-order: 9
+order: 8
 tags: ["IoT", "Arduino", "ESP8266", "Altium Designer", "PCB design", "ThingsBoard", "Python", "Proteus"]
 cover: "../../assets/projects/smart-farm.png"
 coverAlt: "3D render of the round smart-farm PCB designed in Altium"
