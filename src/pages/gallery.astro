@@ -22,7 +22,7 @@ const headings = { Academic: 'Academic experiences', Life: 'Out of the lab', Adv
         <h2 class="h3 subhead">{headings[g]}</h2>
         <ul class={g === 'Life' ? 'photo-grid' : 'masonry'}>
           {gallery.filter((i) => i.group === g && byName(i.file)).map((i) => (
-            <li>
+            <li style={g === 'Life' ? `--ar:${(byName(i.file)!.width / byName(i.file)!.height).toFixed(3)}` : undefined}>
               <figure>
                 <Image src={byName(i.file)!} alt={i.caption} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 400px" />
                 <figcaption>{i.link && i.caption.includes(i.link.text)
