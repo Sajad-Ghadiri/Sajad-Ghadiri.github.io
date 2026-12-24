@@ -242,8 +242,10 @@ h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.15; letter-spacing
   position: absolute; transform: translate(-50%, -150%); font: 12px var(--mono); color: var(--muted); white-space: nowrap;
 }
 .step__label::after { content: ''; position: absolute; left: 50%; top: 160%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--signal); opacity: 0.75; }
-.step__label--corner { left: auto; right: 2rem; top: auto; bottom: 1.25rem; transform: none; }
+.step__label--corner { left: auto; right: 2rem; top: 1.25rem; bottom: auto; transform: none; }
 .step__label--corner::after { display: none; }
+.step__hint { display: none; opacity: 0.75; }
+.step--live .step__hint { display: inline; }
 @media (max-width: 860px) { .step { opacity: 0.5; } .step__label { display: none; } }
 
 /* ── Highlights ───────────────────────────────────────────────────────── */

@@ -2,19 +2,25 @@
 /**
  * Hero backdrop: the unit-step response of an underdamped 2nd-order system
  *   y(t) = 1 − e^(−ζωₙt) / √(1−ζ²) · sin(ωd·t + φ),  ωd = ωₙ√(1−ζ²),  φ = acos ζ
- * computed at build time and drawn as SVG. Tweak zeta / wn to change the shape.
+ * Drawn at build time (works without JavaScript). Tweak zeta / wn to change the resting shape.
+ *
+ * interactive (default true): on devices with a mouse, the curve's PEAK follows the pointer:
+ *   pointer height → overshoot Mp → ζ = −ln(Mp) / √(π² + ln²Mp)
+ *   pointer x      → peak time tp → ωₙ = π / (tp·√(1−ζ²))
+ * To switch the effect off, use <StepResponse interactive={false} /> in src/pages/index.astro.
  */
-interface Props { zeta?: number; wn?: number }
-const { zeta = 0.28, wn = 1 } = Astro.props;
+interface Props { zeta?: number; wn?: number; interactive?: boolean }
+const { zeta = 0.28, wn = 1, interactive = true } = Astro.props;
 
-const W = 1200, H = 420, T = 22, PAD_X = 40, PAD_Y = 60;
+// Fixed plot window, shared with the client script below so both draw identically.
+const W = 1200, H = 420, T = 22, PAD_X = 40, PAD_Y = 60, Y_TOP = 1.8;
 const wd = wn * Math.sqrt(1 - zeta * zeta);
 const phi = Math.acos(zeta);
 const y = (t: number) => 1 - (Math.exp(-zeta * wn * t) / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * t + phi);
 
 const yMax = 1 + Math.exp((-zeta * Math.PI) / Math.sqrt(1 - zeta * zeta)); // peak (overshoot)
 const sx = (t: number) => PAD_X + (t / T) * (W - 2 * PAD_X);
-const sy = (v: number) => H - PAD_Y - (v / (yMax * 1.08)) * (H - 2 * PAD_Y);
+const sy = (v: number) => H - PAD_Y - (v / Y_TOP) * (H - 2 * PAD_Y);
 
 const N = 400;
 const pts = Array.from({ length: N + 1 }, (_, i) => {
@@ -26,9 +32,10 @@ const tPeak = Math.PI / wd;
 const overshoot = ((yMax - 1) * 100).toFixed(0);
 const ts = 4 / (zeta * wn); // 2% settling time
 const gridX = Array.from({ length: 12 }, (_, i) => PAD_X + (i * (W - 2 * PAD_X)) / 11);
-const gridY = [0, 0.25, 0.5, 0.75, 1, 1.25].map(sy);
+const gridY = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75].map(sy);
+const cfg = JSON.stringify({ W, H, T, PAD_X, PAD_Y, Y_TOP, N, zeta, wn });
 ---
-<div class="step" aria-hidden="true">
+<div class="step" aria-hidden="true" data-step={interactive ? cfg : undefined}>
   <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
     <g class="step__grid">
       {gridX.map((x) => <line x1={x} y1={PAD_Y / 2} x2={x} y2={H - PAD_Y / 2} vector-effect="non-scaling-stroke" />)}
@@ -39,6 +46,83 @@ const gridY = [0, 0.25, 0.5, 0.75, 1, 1.25].map(sy);
     <path class="step__curve" d={d} pathLength="1" vector-effect="non-scaling-stroke" />
   </svg>
   <!-- Labels live in HTML so they never stretch with the plot. -->
-  <span class="step__label" style={`left:${(sx(tPeak) / W) * 100}%;top:${(sy(yMax) / H) * 100}%`}>Mp ≈ {overshoot}%</span>
-  <span class="step__label step__label--corner">ζ = {zeta} · ωₙ = {wn} rad/s · ts ≈ {ts.toFixed(1)} s</span>
+  <span class="step__label step__label--peak" style={`left:${(sx(tPeak) / W) * 100}%;top:${(sy(yMax) / H) * 100}%`}>Mp ≈ {overshoot}%</span>
+  <span class="step__label step__label--corner"><span data-step-params>ζ = {zeta} · ωₙ = {wn} rad/s · ts ≈ {ts.toFixed(1)} s</span><span class="step__hint"> · move your cursor to tune</span></span>
 </div>
+
+{interactive && (
+  <script>
+    // Interactive hero: the step response's peak follows the pointer (desktop only).
+    const root = document.querySelector<HTMLElement>('[data-step]');
+    const hero = root?.parentElement;
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (root && hero && fine && !still) {
+      const c = JSON.parse(root.dataset.step!);
+      const curve = root.querySelector<SVGPathElement>('.step__curve')!;
+      const band = root.querySelector<SVGPathElement>('.step__band')!;
+      const peak = root.querySelector<HTMLElement>('.step__label--peak')!;
+      const params = root.querySelector<HTMLElement>('[data-step-params]')!;
+      root.classList.add('step--live');
+
+      const sx = (t: number) => c.PAD_X + (t / c.T) * (c.W - 2 * c.PAD_X);
+      const sy = (v: number) => c.H - c.PAD_Y - (v / c.Y_TOP) * (c.H - 2 * c.PAD_Y);
+      const toT = (x: number) => ((x - c.PAD_X) / (c.W - 2 * c.PAD_X)) * c.T;
+      const toV = (y: number) => ((c.H - c.PAD_Y - y) / (c.H - 2 * c.PAD_Y)) * c.Y_TOP;
+      const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
+      // State is (Mp, tp): the peak itself, so easing moves the peak smoothly toward the cursor.
+      const zetaOf = (mp: number) => { const l = Math.log(mp); return -l / Math.sqrt(Math.PI ** 2 + l * l); };
+      const restMp = Math.exp((-c.zeta * Math.PI) / Math.sqrt(1 - c.zeta ** 2));
+      const restTp = Math.PI / (c.wn * Math.sqrt(1 - c.zeta ** 2));
+      const rest = { mp: restMp, tp: restTp };
+      const cur = { ...rest };
+      let target = { ...rest };
+      let raf = 0;
+
+      const draw = () => {
+        const z = zetaOf(cur.mp);
+        const s = Math.sqrt(1 - z * z);
+        const wn = Math.PI / (cur.tp * s);
+        const wd = wn * s, ph = Math.acos(z);
+        let d = '';
+        for (let i = 0; i <= c.N; i++) {
+          const t = (i / c.N) * c.T;
+          const v = 1 - (Math.exp(-z * wn * t) / s) * Math.sin(wd * t + ph);
+          d += `${i ? ' L' : 'M'}${sx(t).toFixed(1)},${sy(v).toFixed(1)}`;
+        }
+        curve.setAttribute('d', d);
+        const ts = 4 / (z * wn);
+        const bx = sx(Math.min(ts, c.T));
+        band.setAttribute('d', `M${bx},${sy(1.02)} H${c.W - c.PAD_X} V${sy(0.98)} H${bx} Z`);
+        peak.style.left = `${(sx(cur.tp) / c.W) * 100}%`;
+        peak.style.top = `${(sy(1 + cur.mp) / c.H) * 100}%`;
+        peak.textContent = `Mp ≈ ${Math.round(cur.mp * 100)}%`;
+        params.textContent = `ζ = ${z.toFixed(2)} · ωₙ = ${wn.toFixed(2)} rad/s · ts ≈ ${ts.toFixed(1)} s`;
+      };
+
+      const tick = () => {
+        // First-order low-pass on the peak position: smooth, no jitter.
+        cur.mp += (target.mp - cur.mp) * 0.14;
+        cur.tp += (target.tp - cur.tp) * 0.14;
+        draw();
+        const done = Math.abs(target.mp - cur.mp) < 1e-4 && Math.abs(target.tp - cur.tp) < 1e-3;
+        raf = done ? 0 : requestAnimationFrame(tick);
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+
+      hero.addEventListener('pointermove', (e) => {
+        const r = root.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * c.W;
+        const y = ((e.clientY - r.top) / r.height) * c.H;
+        target = {
+          mp: clamp(toV(y) - 1, 0.015, 0.75),   // overshoot 1.5 % … 75 %
+          tp: clamp(toT(x), 1.2, c.T * 0.8),    // peak time within the window
+        };
+        kick();
+      });
+      hero.addEventListener('pointerleave', () => { target = { ...rest }; kick(); });
+    }
+  </script>
+)}
